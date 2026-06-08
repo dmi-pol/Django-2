@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Наша компания{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <a href="{% url 'core:index' %}">
+                    <img src="{% static 'img/logo.png' %}" alt="Логотип" class="logo-img">
+                    <span>ДЕЛИВЕРИ СЕРВИС</span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="{% url 'core:index' %}">Главная</a></li>
+                    <li><a href="{% url 'core:news_list' %}">Новости</a></li>
+                    <li><a href="{% url 'core:contacts' %}">Контакты</a></li>
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'core:profile' %}">Профиль</a></li>
+                        <li><a href="{% url 'core:logout' %}">Выход</a></li>
+                        {% if user.is_staff or user.is_superuser %}
+                            <li><a href="{% url 'core:news_create' %}">+ Новость</a></li>
+                            <li><a href="/admin/">Админка</a></li>
+                        {% endif %}
+                    {% else %}
+                        <li><a href="{% url 'core:login' %}">Вход</a></li>
+                        <li><a href="{% url 'core:register' %}">Регистрация</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+            {% if user.is_authenticated %}
+                <div class="user-greeting">Привет, {{ user.username }}</div>
+            {% endif %}
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            {% if messages %}
+                {% for msg in messages %}
+                    <div class="alert {{ msg.tags }}">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+            {% block content %}
+            {% endblock %}
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Наша компания. Все права защищены.</p>
+        </div>
+    </footer>
+</body>
+</html>

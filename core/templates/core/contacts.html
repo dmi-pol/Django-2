@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+{% block title %}Контакты{% endblock %}
+{% block content %}
+<div class="contacts">
+    <h1>Контактная информация</h1>
+    <p><strong>Адрес:</strong>г. Псков, улица Льва Толстого, 6</p>
+    <p><strong>Телефон:</strong> +7 (8112) 20-16-99</p>
+    <p><strong>Email:</strong> pish.edu@pskgu.ru</p>
+    <p><strong>Часы работы:</strong> Пн-Пт 9:00–18:00</p>
+    <div class="map">
+        <iframe    src="https://yandex.ru/map-widget/v1/?ll=28.3296,57.8194&z=15"  width="100%" height="300" frameborder="0"></iframe>
+    </div>
+</div>
+{% endblock %}

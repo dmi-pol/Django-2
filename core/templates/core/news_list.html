@@ -1,0 +1,43 @@
+{% extends 'core/base.html' %}
+{% block title %}Новости{% endblock %}
+{% block content %}
+<h1>Лента новостей</h1>
+<form method="get" class="search-sort">
+    <input type="text" name="q" placeholder="Поиск по заголовку" value="{{ query }}">
+    <select name="sort">
+        <option value="new" {% if sort != 'old' %}selected{% endif %}>Сначала новые</option>
+        <option value="old" {% if sort == 'old' %}selected{% endif %}>Сначала старые</option>
+    </select>
+    <button type="submit">Применить</button>
+</form>
+<div class="news-list">
+    {% for news in page_obj %}
+        <div class="news-item">
+            {% if news.image %}
+                <img src="{{ news.image.url }}" alt="{{ news.title }}" width="100">
+            {% endif %}
+            <div class="news-info">
+                <h2><a href="{% url 'core:news_detail' news.pk %}">{{ news.title }}</a></h2>
+                <p class="date">{{ news.pub_date|date:"d.m.Y H:i" }} | Автор: {{ news.author.username }}</p>
+                <p>{{ news.content|truncatewords:30 }}</p>
+            </div>
+        </div>
+    {% empty %}
+        <p>Новостей не найдено.</p>
+    {% endfor %}
+</div>
+<div class="pagination">
+    {% if page_obj.has_previous %}
+        <a href="?page=1&q={{ query }}&sort={{ sort }}">&laquo; первая</a>
+        <a href="?page={{ page_obj.previous_page_number }}&q={{ query }}&sort={{ sort }}">назад</a>
+    {% endif %}
+    <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}&q={{ query }}&sort={{ sort }}">вперёд</a>
+        <a href="?page={{ page_obj.paginator.num_pages }}&q={{ query }}&sort={{ sort }}">последняя &raquo;</a>
+    {% endif %}
+</div>
+{% if user.is_staff %}
+    <div class="admin-actions"><a href="{% url 'core:news_create' %}">Добавить новость</a></div>
+{% endif %}
+{% endblock %}

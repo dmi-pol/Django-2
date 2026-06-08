@@ -1,0 +1,10 @@
+{% extends 'core/base.html' %}
+{% block title %}Удаление новости{% endblock %}
+{% block content %}
+<h1>Удалить новость "{{ object.title }}"?</h1>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Да, удалить</button>
+    <a href="{% url 'core:news_detail' object.pk %}">Отмена</a>
+</form>
+{% endblock %}

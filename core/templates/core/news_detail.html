@@ -1,0 +1,41 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ news.title }}{% endblock %}
+{% block content %}
+<div class="news-detail">
+    <h1>{{ news.title }}</h1>
+    <p class="meta">{{ news.pub_date|date:"d.m.Y H:i" }} | Автор: {{ news.author.username }}</p>
+    {% if news.image %}
+        <img src="{{ news.image.url }}" alt="{{ news.title }}" class="full-img">
+    {% endif %}
+    <div class="content">{{ news.content|linebreaks }}</div>
+
+    <div class="comments">
+        <h3>Комментарии ({{ comments.count }})</h3>
+        {% for comment in comments %}
+            <div class="comment">
+                <strong>{{ comment.user.username }}</strong> <span>{{ comment.created_date|date:"d.m.Y H:i" }}</span>
+                <p>{{ comment.text }}</p>
+            </div>
+        {% empty %}
+            <p>Пока нет комментариев. Будьте первым!</p>
+        {% endfor %}
+
+        {% if user.is_authenticated %}
+            <h4>Добавить комментарий</h4>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Отправить</button>
+            </form>
+        {% else %}
+            <p><a href="{% url 'core:login' %}">Войдите</a>, чтобы оставить комментарий.</p>
+        {% endif %}
+    </div>
+</div>
+{% if user.is_staff %}
+    <div class="action-buttons">
+        <a href="{% url 'core:news_update' news.pk %}">Редактировать</a>
+        <a href="{% url 'core:news_delete' news.pk %}">Удалить</a>
+    </div>
+{% endif %}
+{% endblock %}

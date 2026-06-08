@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+{% block title %}Мои комментарии{% endblock %}
+{% block content %}
+<h1>Мои комментарии</h1>
+{% for comment in comments %}
+    <div class="user-comment">
+        <p><strong>Новость:</strong> <a href="{% url 'core:news_detail' comment.news.pk %}">{{ comment.news.title }}</a></p>
+        <p><strong>Дата:</strong> {{ comment.created_date|date:"d.m.Y H:i" }}</p>
+        <p>{{ comment.text }}</p>
+    </div>
+{% empty %}
+    <p>Вы ещё не оставили ни одного комментария.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<h1>Вход</h1>
+<form method="post">
+    {% csrf_token %}
+    <p><label>Имя пользователя:</label> <input type="text" name="username" required></p>
+    <p><label>Пароль:</label> <input type="password" name="password" required></p>
+    <button type="submit">Войти</button>
+</form>
+<p>Нет аккаунта? <a href="{% url 'core:register' %}">Зарегистрироваться</a></p>
+{% endblock %}

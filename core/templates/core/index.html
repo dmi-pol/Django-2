@@ -1,0 +1,25 @@
+{% extends 'core/base.html' %}
+{% block title %}Главная - Компания{% endblock %}
+{% block content %}
+<div class="hero">
+    <h1>Добро пожаловать в нашу компанию!</h1>
+    <p>Мы предлагаем лучшие решения для вашего бизнеса.</p>
+</div>
+<div class="latest-news">
+    <h2>Последние новости</h2>
+    <div class="news-grid">
+        {% for news in latest_news %}
+            <div class="news-card">
+                {% if news.image %}
+                    <img src="{{ news.image.url }}" alt="{{ news.title }}">
+                {% endif %}
+                <h3><a href="{% url 'core:news_detail' news.pk %}">{{ news.title }}</a></h3>
+                <p class="date">{{ news.pub_date|date:"d.m.Y H:i" }}</p>
+                <p>{{ news.content|truncatewords:20 }}</p>
+            </div>
+        {% empty %}
+            <p>Новостей пока нет.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
